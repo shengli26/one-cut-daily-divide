@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7">
+<title>一刀封神</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="js/data.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<main id="app">
+  <section id="screen-home" class="screen active" aria-hidden="false">
+    <div class="page home-page">
+      <header class="topbar"><span class="eyebrow">几何切割 · 一线平衡</span><button class="icon-button" data-action="settings" aria-label="设置">☷</button></header>
+      <div class="home-title"><span class="overline">只出一刀，恰好一半</span><h1 tabindex="-1">一刀封神</h1><p>一刀之间，见证你的进步。</p></div>
+      <div class="hero-art"><canvas id="hero-canvas" aria-label="几何图形与收藏匕首"></canvas><span class="vertical-note">观形 · 凝神 · 出刀</span><div id="home-title-badge" class="hero-seal">初入刀境</div></div>
+      <div class="home-stats"><div><b id="home-passed">00</b><span>已通关</span></div><div><b id="home-gold">00</b><span>金章以上</span></div><div><b id="home-perfect">00</b><span>封神一刀</span></div></div>
+      <div class="home-actions"><button id="home-continue" class="button primary" data-action="continue">开始挑战 <span>→</span></button><div class="button-row"><button class="button secondary" data-action="album">我的刀谱</button><button class="button secondary" data-action="armory">匕首收藏</button></div><button class="text-button" data-action="help">如何切出漂亮的一刀</button></div>
+      <div class="quiet-footer">二十四幅几何 · 三种匕首 · 属于你的最佳一刀</div>
+    </div>
+  </section>
+  <section id="screen-ready" class="screen" aria-hidden="true"><div class="page">
+    <header class="topbar"><button class="icon-button" data-action="home" aria-label="回到首页">←</button><span class="eyebrow">正式挑战</span><button class="icon-button" data-action="help-ready" aria-label="查看玩法">?</button></header>
+    <div class="chapter-label" id="ready-chapter"></div><h1 id="ready-title" tabindex="-1"></h1><p class="muted">看准轮廓，在时限内把面积分成两半。</p>
+    <div class="ready-art"><div class="paper-back"><span class="paper-number" id="ready-number"></span><div class="paper-symbol">✦</div><span>倒数结束 · 揭开轮廓</span></div></div>
+    <div class="requirement-pair"><div><small>允许偏差</small><b id="ready-error"></b><span>百分点以内</span></div><div><small>观察与出刀</small><b id="ready-time"></b><span>秒以内</span></div></div>
+    <p class="inline-note">两项同时达标，才能解锁下一关。</p>
+    <div class="bottom-actions"><button class="button primary" data-action="start-formal">正式开始 <span>→</span></button><div class="button-row"><button class="button secondary" data-action="start-practice">不限时练习</button><button class="button secondary" data-action="rules">奖章要求</button></div></div>
+  </div></section>
+  <section id="screen-play" class="screen" aria-hidden="true"><div class="page play-page">
+    <header class="topbar"><button class="icon-button" data-action="exit-run" aria-label="退出本轮">←</button><span class="eyebrow" id="play-mode">正式挑战</span><button id="play-sound" class="icon-button sound-button" data-action="sound" aria-label="切换声音">音</button></header>
+    <div class="play-heading"><div><span class="chapter-label" id="play-chapter"></span><h1 id="play-title" tabindex="-1"></h1></div><div class="timer-box"><b id="timer">准备</b><span id="timer-caption">即将开始</span></div></div>
+    <div class="time-track"><i id="time-fill"></i></div><div class="play-requirement" id="play-requirement"></div>
+    <div id="play-stage" class="stage"><canvas id="play-canvas" aria-label="按住并拖出一条直线，松手出刀"></canvas><div id="countdown" class="countdown"><span id="count-number">3</span><small>凝神，等待轮廓出现</small></div><span id="stage-tag" class="stage-tag">一刀之后，揭晓答案</span></div>
+    <div class="gesture-guide"><i></i><span id="play-hint">按住拖动，松手出刀</span><i></i></div><p class="play-note" id="play-note">观察和拖动都计时；切空后可以继续调整。</p>
+    <footer class="play-footer"><div class="equipped"><canvas id="equipped-canvas"></canvas><span id="equipped-name">初锋 · 陨铁</span></div><span id="play-record">第一刀，从此刻开始</span></footer>
+  </div></section>
+  <section id="screen-result" class="screen" aria-hidden="true"><div class="page result-page">
+    <header class="topbar"><button class="icon-button" data-action="home" aria-label="回到首页">←</button><span id="result-level" class="eyebrow"></span><button class="icon-button" data-action="clean" aria-label="切换简洁展示">画</button></header>
+    <div class="result-heading"><span id="result-kicker" class="overline"></span><h1 id="result-title" tabindex="-1"></h1><span id="result-medal" class="medal-pill"></span></div>
+    <div class="result-art"><canvas id="result-canvas" aria-label="本次切割结果"></canvas></div>
+    <div id="ratio-row" class="ratio-row"><b id="ratio-a"></b><span>∶</span><b id="ratio-b"></b></div>
+    <div class="result-metrics"><div><small>面积偏差（百分点）</small><b id="result-error"></b><span id="error-pass"></span></div><div><small>本次用时</small><b id="result-time"></b><span id="time-pass"></span></div></div>
+    <p id="result-comparison" class="result-comparison"></p><p id="result-unlock" class="unlock-note"></p>
+    <div class="bottom-actions result-actions"><button id="result-retry" class="button primary" data-action="retry">再切一刀 <span>↻</span></button><div class="button-row"><button id="result-next" class="button secondary" data-action="next">下一关</button><button id="result-review" class="button secondary" data-action="review">复盘这一刀</button></div><button class="text-button" data-action="album">收进刀谱，看看进步</button></div>
+  </div></section>
+  <section id="screen-album" class="screen" aria-hidden="true"><div class="page scroll-page">
+    <header class="topbar sticky"><button class="icon-button" data-action="home" aria-label="回到首页">←</button><span class="eyebrow">个人收藏</span><button class="icon-button" data-action="armory" aria-label="匕首收藏">刃</button></header>
+    <h1 tabindex="-1">我的刀谱</h1><p class="muted">每道切线，都是你留下的答案。</p><div class="album-progress"><b id="album-count">0</b><span> / 24 幅已通关</span></div><div id="album-track" class="album-track"></div><div id="album-grid"></div><p class="quiet-footer">成绩保存在当前设备 · 练习不计入正式奖章</p>
+  </div></section>
+  <section id="screen-detail" class="screen" aria-hidden="true"><div class="page scroll-page">
+    <header class="topbar"><button class="icon-button" data-action="detail-back" aria-label="返回">←</button><span class="eyebrow">刀谱复盘</span><button class="icon-button" data-action="rules" aria-label="奖章要求">?</button></header><span id="detail-chapter" class="chapter-label"></span><h1 id="detail-title" tabindex="-1"></h1><div id="detail-tabs" class="tabs"></div><div class="detail-art"><canvas id="detail-canvas" aria-label="保存的切线与成绩"></canvas></div><div id="detail-info" class="detail-info"></div><div id="detail-legend" class="legend"></div><div id="detail-history"></div><div class="bottom-actions"><button class="button primary" data-action="challenge-selected">再挑战这一关 <span>→</span></button><button class="button secondary" data-action="start-practice">不限时练习</button></div>
+  </div></section>
+  <section id="screen-armory" class="screen" aria-hidden="true"><div class="page scroll-page">
+    <header class="topbar"><button class="icon-button" data-action="home" aria-label="回到首页">←</button><span class="eyebrow">以成绩，收藏锋芒</span><span class="top-spacer"></span></header><h1 tabindex="-1">匕首收藏</h1><p class="muted">材质各有风骨，精准只由你决定。</p><div id="knife-list"></div><p class="quiet-footer">所有匕首均不改变判定范围、精度或时限</p>
+  </div></section>
+  <section id="screen-settings" class="screen" aria-hidden="true"><div class="page">
+    <header class="topbar"><button class="icon-button" data-action="settings-back" aria-label="返回">←</button><span class="eyebrow">随你所好</span><span class="top-spacer"></span></header><h1 tabindex="-1">设置</h1><p class="muted">让每一刀，都适合你的节奏。</p><div class="settings-list"><button class="setting" data-action="sound"><span><b>轻声反馈</b><small>倒数、出刀和奖章提示音</small></span><i id="setting-sound" class="toggle"></i></button><button class="setting" data-action="motion"><span><b>减少动态效果</b><small>缩短切割动画，移除星芒</small></span><i id="setting-motion" class="toggle"></i></button><button class="setting" data-action="clean-setting"><span><b>简洁结果画面</b><small>适合截屏与系统录屏</small></span><i id="setting-clean" class="toggle"></i></button></div><div class="storage-note"><b>本机刀谱</b><p id="storage-status"></p><small>更换设备或清理浏览器数据不会同步旧纪录。</small></div><div class="bottom-actions"><button class="button secondary" data-action="help">查看玩法说明</button><button class="text-button danger" data-action="reset-confirm">清空本机刀谱</button></div>
+  </div></section>
+  <section id="screen-help" class="screen" aria-hidden="true"><div class="page scroll-page">
+    <header class="topbar"><button class="icon-button" data-action="help-back" aria-label="返回">←</button><span class="eyebrow">三步，练就一刀</span><span class="top-spacer"></span></header><h1 tabindex="-1">一刀的分寸</h1><div class="help-step"><b>一</b><div><h2>观察轮廓</h2><p>正式挑战中，轮廓出现就开始计时。凹进去的空白不计面积。</p></div></div><div class="help-step"><b>二</b><div><h2>拖出直线</h2><p>按住拖动，松手出刀。直线会延长到整个工作台，曲线手势只取首尾点。</p></div></div><div class="help-step"><b>三</b><div><h2>同时够准、够快</h2><p>在时限内达到本关精度，才能通关。无效划动不会重置倒计时。</p></div></div><div class="help-example"><strong>49% ∶ 51%</strong><span>距一半的偏差，是 1 个百分点。</span><p>整条切线两侧分别合计面积。封神章是容差内的漂亮一刀，并非宣称绝对相等。</p></div><p class="muted">24 关逐步从 5 个百分点／30 秒，收紧至 0.5 个百分点／8 秒。你可以随时不限时练习；练习不计通关。</p><div class="bottom-actions"><button class="button primary" data-action="help-practice">先练习一刀 <span>→</span></button><button class="button secondary" data-action="help-formal">直接正式挑战</button></div>
+  </div></section>
+  <section id="screen-rules" class="screen" aria-hidden="true"><div class="page scroll-page"><header class="topbar"><button class="icon-button" data-action="rules-back" aria-label="返回">←</button><span class="eyebrow">同一刀，同时达标</span><span class="top-spacer"></span></header><h1 tabindex="-1">本关奖章</h1><p id="rules-level" class="muted"></p><div id="rules-list"></div><p class="muted">精度与用时均按原始数值判定，显示的小数会四舍五入。不同次挑战的最好精度和最快时间不能合并授奖。</p></div></section>
+  <section id="screen-confirm" class="screen" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span class="chapter-label">本机刀谱</span><h2 id="confirm-title" tabindex="-1">清空所有纪录？</h2><p>通关、奖章、最佳切线和匕首解锁都会清空，此操作无法撤销。</p><button class="button danger-solid" data-action="reset">确认清空</button><button class="button secondary" data-action="reset-cancel">保留刀谱</button></div></section>
+  <section id="screen-error" class="screen" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="error-title"><span class="chapter-label">稍作休整</span><h2 id="error-title" tabindex="-1">这一刀暂未完成</h2><p id="fatal-message">内容载入遇到问题，请返回首页重试。</p><button class="button primary" data-action="recover">返回首页</button></div></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div class="no-script">请在支持脚本的浏览器中打开《一刀封神》。</div></noscript>
+</body>
+</html>
